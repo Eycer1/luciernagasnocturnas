@@ -43,11 +43,13 @@ Ejecutar campañas de alto impacto que provean no solo bienes materiales (ropa, 
 luciernagas-web/
 │
 ├── index.html          # Página principal
+├── actividades/        # Una página (artículo de blog) por actividad realizada
 ├── README.md           # Documentación del proyecto
 │
 └── assets/
     ├── logo-sin-bg.png # Logo de la organización
-    └── favicon.ico     # Icono del sitio
+    ├── favicon.ico     # Icono del sitio
+    └── actividades/    # Fotos de cada actividad realizada (una carpeta por actividad)
 ```
 
 ---
@@ -105,18 +107,25 @@ colors: {
 
 ### Modificar el Evento Principal
 
-Edita las siguientes líneas en `index.html`:
+1. Cambia la fecha del contador al inicio del último `<script>` de `index.html`:
 
 ```javascript
-// Línea ~437: Cambiar la fecha del countdown
-const countDownDate = new Date("Dec 27, 2025 10:00:00").getTime();
+const EVENT_DATE = new Date('2026-12-23T00:00:00-04:00'); // hora de Venezuela
 ```
 
-```html
-<!-- Líneas ~223-230: Actualizar detalles del evento -->
-<h2>Hospital Ana Francisca Pérez de León</h2>
-<span>27 de Diciembre, 2025</span>
-```
+2. Actualiza el título, la fecha y el texto en la sección `#proyecto`.
+
+Cuando pasa la fecha, el contador muestra automáticamente "¡LLEGÓ EL DÍA!" ese día y luego un mensaje de agradecimiento.
+
+### Publicar una Actividad Realizada (blog)
+
+Cada actividad tiene su propia página dentro de `actividades/`.
+
+1. Crea la carpeta `assets/actividades/AAAA-nombre-corto/` con `portada.webp` y `foto-01.webp`, `foto-02.webp`, …
+2. Copia `actividades/destellos-de-ano-nuevo-2025.html` con el nombre nuevo (por ejemplo `actividades/platos-navidenos-la-guaira-2026.html`) y cambia: título, metadatos (`<meta>`), fecha, lugar, cifras, texto, la constante `CARPETA` y la lista `FOTOS`.
+3. En `index.html`, sección `#actividades`, copia el `<article>` de la tarjeta, ponlo **de primero** y cambia enlace, foto y textos.
+
+Para convertir fotos a WebP sin perder calidad: `magick foto.jpg -resize 1080x\> -quality 84 foto-01.webp`
 
 ### Actualizar Datos Bancarios
 
@@ -130,7 +139,8 @@ Modifica las secciones de Pago Móvil y Transferencia en la sección `#apoyar` (
 |---------|----|----- |
 | **Hero** | `#inicio` | Encabezado principal con llamado a la acción |
 | **Visión y Misión** | `#vision` | Información sobre los objetivos de la organización |
-| **Proyecto Actual** | `#proyecto` | Detalles del próximo evento con countdown |
+| **Próximo Proyecto** | `#proyecto` | Detalles del próximo evento con countdown |
+| **Actividades** | `#actividades` | Tarjetas de actividades realizadas; cada una abre su página en `actividades/` |
 | **Cómo Apoyar** | `#apoyar` | Opciones de donación y voluntariado |
 | **Footer** | - | Contacto y redes sociales |
 
@@ -156,8 +166,8 @@ Si deseas mejorar este sitio web, sigue estos pasos:
 
 ### Ideas de Mejoras
 
-- [ ] Agregar galería de fotos de eventos pasados
-- [ ] Sistema de blog o noticias
+- [x] Agregar galería de fotos de eventos pasados
+- [x] Sistema de blog o noticias
 - [ ] Dashboard de impacto con estadísticas
 - [ ] Integración con API de pagos
 - [ ] Modo oscuro/claro
@@ -189,6 +199,6 @@ Desarrollado con ❤️ por el equipo de **Luciérnagas Nocturnas**
 
 ### 💛 ¡Juntos iluminamos vidas! 💛
 
-**[Ver Sitio Web](https://luciernagas.org)** • **[Reportar un Bug](https://github.com/tu-usuario/luciernagas-web/issues)** • **[Solicitar Feature](https://github.com/tu-usuario/luciernagas-web/issues)**
+**[Ver Sitio Web](https://www.organizacionluciernagas.com.ve)** • **[Reportar un Bug](https://github.com/tu-usuario/luciernagas-web/issues)** • **[Solicitar Feature](https://github.com/tu-usuario/luciernagas-web/issues)**
 
 </div>
