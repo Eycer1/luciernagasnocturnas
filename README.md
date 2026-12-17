@@ -137,6 +137,17 @@ Modifica las secciones de Pago Móvil y Transferencia en la sección `#apoyar` (
 
 El sitio es estático y se publica en Cloudflare Workers (plan gratuito), igual que eycer-web.
 
+**Automático:** GitHub Actions ([`.github/workflows/desplegar.yml`](.github/workflows/desplegar.yml)) publica con cada push a `main` (también se puede lanzar a mano desde la pestaña *Actions* → *Run workflow*). En los pull request solo valida, sin publicar.
+
+Necesita dos secretos en GitHub (*Settings → Secrets and variables → Actions*):
+
+| Secreto | De dónde sale |
+|---|---|
+| `CLOUDFLARE_API_TOKEN` | Cloudflare → *My Profile → API Tokens → Create Token*, plantilla **Edit Cloudflare Workers** |
+| `CLOUDFLARE_ACCOUNT_ID` | `220ffb7ab934020e50c4f019541bc467` (Cloudflare → *Workers & Pages*, columna derecha) |
+
+**Manual** (desde una computadora):
+
 ```bash
 npx wrangler login      # solo la primera vez en cada computadora
 npx wrangler deploy     # publica la carpeta actual
