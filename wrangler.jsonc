@@ -1,0 +1,21 @@
+// Despliegue en Cloudflare Workers (plan gratuito) con archivos estáticos.
+// - Publicar: npx wrangler deploy
+// - Vista previa local: npx wrangler dev --var ENTORNO:local
+// - El Worker (worker/index.js) redirige http y el dominio sin www al dominio principal con HTTPS.
+//   El resto lo sirven los archivos estáticos de esta carpeta, con las cabeceras de _headers.
+// - .assetsignore evita publicar archivos internos (README, configuración, .git).
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "luciernagas",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  // Dirección *.workers.dev activa mientras se conecta el dominio propio.
+  "workers_dev": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

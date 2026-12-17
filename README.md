@@ -133,13 +133,19 @@ Modifica las secciones de Pago Móvil y Transferencia en la sección `#apoyar` (
 
 ---
 
-## ☁️ Despliegue (Cloudflare Pages)
+## ☁️ Despliegue (Cloudflare Workers)
 
-El sitio es estático: no necesita compilación.
+El sitio es estático y se publica en Cloudflare Workers (plan gratuito), igual que eycer-web.
 
-- **Con GitHub conectado:** cada `git push` a `main` publica automáticamente. En Cloudflare Pages: *Framework preset* = None, *Build command* = (vacío), *Build output directory* = `/`.
-- **Subida directa:** `npx wrangler pages deploy . --project-name=luciernagas`
-- `_headers` define cabeceras de seguridad y caché de imágenes.
+```bash
+npx wrangler login      # solo la primera vez en cada computadora
+npx wrangler deploy     # publica la carpeta actual
+npx wrangler dev --var ENTORNO:local   # vista previa local en http://localhost:8787
+```
+
+- `wrangler.jsonc`: configuración. `worker/index.js`: redirige http y el dominio sin `www` a `https://www.organizacionluciernagas.com.ve`.
+- `.assetsignore`: archivos que **no** se publican (README, configuración, .git).
+- `_headers`: cabeceras de seguridad y caché de imágenes. `404.html`: página de error.
 - Cloudflare quita la extensión `.html` de las URLs (`/actividades/destellos-de-ano-nuevo-2025`).
 
 ---
