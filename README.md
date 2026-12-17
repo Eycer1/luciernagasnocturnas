@@ -133,6 +133,17 @@ Modifica las secciones de Pago Móvil y Transferencia en la sección `#apoyar` (
 
 ---
 
+## ☁️ Despliegue (Cloudflare Pages)
+
+El sitio es estático: no necesita compilación.
+
+- **Con GitHub conectado:** cada `git push` a `main` publica automáticamente. En Cloudflare Pages: *Framework preset* = None, *Build command* = (vacío), *Build output directory* = `/`.
+- **Subida directa:** `npx wrangler pages deploy . --project-name=luciernagas`
+- `_headers` define cabeceras de seguridad y caché de imágenes.
+- Cloudflare quita la extensión `.html` de las URLs (`/actividades/destellos-de-ano-nuevo-2025`).
+
+---
+
 ## 📱 Secciones del Sitio
 
 | Sección | ID | Descripción |
