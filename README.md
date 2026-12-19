@@ -16,10 +16,10 @@ Ejecutar campañas de alto impacto que provean no solo bienes materiales (ropa, 
 
 ## ✨ Características del Sitio Web
 
-- **🎨 Diseño Moderno y Responsivo**: Interfaz elegante con TailwindCSS que se adapta a todos los dispositivos
+- **🎨 Diseño Moderno y Responsivo**: Hoja de estilos propia (sin frameworks), con luciérnagas animadas y tipografía editorial
 - **⏱️ Contador en Tiempo Real**: Cuenta regresiva dinámica hasta el próximo evento
 - **💳 Sistema de Donaciones**: Información clara sobre cómo apoyar con datos bancarios copiables
-- **🎭 Animaciones Suaves**: Experiencia visual atractiva con AOS (Animate On Scroll)
+- **🎭 Animaciones Suaves**: Apariciones al desplazar, cintas en movimiento y luciérnagas en canvas (respetan "reducir movimiento")
 - **📱 Optimizado para Móviles**: Menú hamburguesa y diseño mobile-first
 - **♿ Accesible**: Navegación clara y estructura semántica
 
@@ -28,12 +28,10 @@ Ejecutar campañas de alto impacto que provean no solo bienes materiales (ropa, 
 ## 🛠️ Tecnologías Utilizadas
 
 - **HTML5**: Estructura semántica del sitio
-- **CSS3**: Estilos personalizados y efectos visuales
-- **JavaScript (Vanilla)**: Interactividad y funcionalidades dinámicas
-- **[TailwindCSS](https://tailwindcss.com/)**: Framework CSS utility-first (v3.x via CDN)
-- **[AOS Library](https://michalsnik.github.io/aos/)**: Animaciones al hacer scroll
-- **[Font Awesome](https://fontawesome.com/)**: Iconografía (v6.4.0)
-- **Google Fonts**: Tipografías Merriweather y Plus Jakarta Sans
+- **CSS3**: `assets/css/estilos.css`, compartida por todas las páginas
+- **JavaScript (Vanilla)**: `assets/js/sitio.js` (menú, luciérnagas, apariciones, copiar datos) + un script propio en cada página
+- **[Font Awesome](https://fontawesome.com/)**: Iconografía (v6.5.2)
+- **Google Fonts**: Tipografías Fraunces (títulos) y Plus Jakarta Sans (texto)
 
 ---
 
@@ -47,6 +45,8 @@ luciernagas-web/
 ├── README.md           # Documentación del proyecto
 │
 └── assets/
+    ├── css/estilos.css # Estilos de todo el sitio
+    ├── js/sitio.js     # Comportamiento compartido
     ├── logo-sin-bg.png # Logo de la organización
     ├── favicon.ico     # Icono del sitio
     └── actividades/    # Fotos de cada actividad realizada (una carpeta por actividad)
@@ -94,23 +94,23 @@ Luego abre tu navegador en `http://localhost:8000`
 
 ### Colores del Tema
 
-El sitio utiliza una paleta de colores personalizada definida en TailwindCSS:
+Los colores están como variables al inicio de `assets/css/estilos.css`:
 
-```javascript
-colors: {
-  'night': '#0F253E',        // Azul oscuro principal
-  'night-light': '#1B3B5F',  // Azul oscuro secundario
-  'firefly': '#FDCB58',      // Amarillo/dorado principal
-  'firefly-light': '#FFE082', // Amarillo claro
-}
+```css
+--night: #0F253E;      /* azul noche de la marca */
+--night-700: #1B3B5F;  /* azul secundario */
+--gold: #FDCB58;       /* dorado luciérnaga */
+--gold-200: #FFE6A3;   /* dorado claro */
 ```
+
+**Importante:** las imágenes, estilos y scripts de `/assets/` se guardan en caché 7 días. Cada vez que cambies `estilos.css` o `sitio.js`, sube el número `?v=` donde se cargan (en `index.html`, `404.html` y cada página de `actividades/`), por ejemplo de `?v=1` a `?v=2`.
 
 ### Modificar el Evento Principal
 
 1. Cambia la fecha del contador al inicio del último `<script>` de `index.html`:
 
 ```javascript
-const EVENT_DATE = new Date('2026-12-23T00:00:00-04:00'); // hora de Venezuela
+const EVENT_DATE = new Date('2026-12-24T00:00:00-04:00'); // hora de Venezuela
 ```
 
 2. Actualiza el título, la fecha y el texto en la sección `#proyecto`.
@@ -129,7 +129,7 @@ Para convertir fotos a WebP sin perder calidad: `magick foto.jpg -resize 1080x\>
 
 ### Actualizar Datos Bancarios
 
-Modifica las secciones de Pago Móvil y Transferencia en la sección `#apoyar` (líneas ~308-340).
+Modifica los botones `.pay` de la sección `#apoyar` en `index.html`: cambia tanto el texto visible como el atributo `data-copy` (es lo que se copia al tocarlo; `&#10;` es un salto de línea).
 
 ---
 

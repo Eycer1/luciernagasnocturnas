@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Destellos de Año Nuevo | Luciérnagas Nocturnas</title>
     <meta name="description" content="El 27 de diciembre de 2025 llevamos juguetes, libros y alegría a cerca de 60 niños del Hospital Ana Francisca Pérez de León I, en Petare.">
-    <meta name="theme-color" content="#0F253E">
+    <meta name="theme-color" content="#050d18">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="es_VE">
     <meta property="og:site_name" content="Luciérnagas Nocturnas">
@@ -15,269 +15,231 @@
     <meta property="og:url" content="https://www.organizacionluciernagas.com.ve/actividades/destellos-de-ano-nuevo-2025">
     <meta property="og:image" content="https://www.organizacionluciernagas.com.ve/assets/actividades/2025-destellos-de-ano-nuevo/portada.webp">
     <meta property="article:published_time" content="2025-12-27">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,700;0,900;1,300&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'night': '#0F253E',
-                        'night-light': '#1B3B5F',
-                        'firefly': '#FDCB58',
-                        'firefly-light': '#FFE082',
-                    },
-                    fontFamily: {
-                        serif: ['Merriweather', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
-
-    <style>
-        .logo-glow {
-            filter: drop-shadow(0 0 8px rgba(253, 203, 88, 0.5)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.8));
-        }
-        .glass-panel {
-            background: rgba(15, 37, 62, 0.6);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(253, 203, 88, 0.15);
-        }
-        .article-body p { margin-bottom: 1.4em; }
-        .drop-cap > p:first-of-type::first-letter {
-            float: left;
-            font-family: Merriweather, serif;
-            font-weight: 900;
-            font-size: 3.6em;
-            line-height: 0.9;
-            margin: 0.08em 0.12em 0 0;
-            color: #FDCB58;
-        }
-
-        #lightbox {
-            width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh;
-            margin: 0; padding: 0; border: 0;
-            background: rgba(5, 15, 26, 0.96);
-        }
-        #lightbox::backdrop { background: transparent; }
-
-        #toast {
-            visibility: hidden; opacity: 0;
-            position: fixed; z-index: 100; left: 50%; bottom: 30px; transform: translateX(-50%);
-            background: #FDCB58; color: #0F253E; font-weight: bold;
-            padding: 14px 20px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            transition: opacity 0.3s, bottom 0.3s;
-        }
-        #toast.show { visibility: visible; opacity: 1; bottom: 50px; }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-        }
-    </style>
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/estilos.css?v=5">
 </head>
-<body class="bg-night text-gray-100 font-sans antialiased overflow-x-hidden selection:bg-firefly selection:text-night">
+<body>
 
-    <nav class="fixed w-full z-50 bg-night/95 backdrop-blur-lg border-b border-white/5 shadow-lg">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="../index.html" class="flex items-center group">
-                <img src="../assets/logo-sin-bg.png" alt="Luciérnagas Logo" class="h-12 w-auto mr-3 logo-glow">
-                <span class="text-xl md:text-2xl font-serif font-bold text-white group-hover:text-firefly transition-colors tracking-tight">
-                    Luciérnagas<span class="text-firefly">.</span>
-                </span>
+    <nav class="nav" aria-label="Principal">
+        <div class="container nav-inner">
+            <a href="../index.html" class="brand" aria-label="Luciérnagas Nocturnas, inicio">
+                <span class="brand-mark"><img src="../assets/logo-sin-bg.png" alt="" width="426" height="483"></span>
+                <span>Luciérnagas<span class="brand-dot">.</span></span>
             </a>
-            <div class="flex items-center gap-4 md:gap-8">
-                <a href="../index.html#actividades" class="hidden sm:inline text-sm font-semibold text-gray-300 hover:text-firefly transition-colors tracking-wide">
-                    <i class="fas fa-arrow-left mr-1"></i> ACTIVIDADES
-                </a>
-                <a href="../index.html#apoyar" class="whitespace-nowrap px-4 sm:px-5 py-2.5 bg-firefly text-night font-bold text-sm rounded-full hover:shadow-[0_0_20px_rgba(253,203,88,0.4)] transition-all">
-                    <span class="sm:hidden">AYUDAR</span><span class="hidden sm:inline">¡QUIERO AYUDAR!</span>
-                </a>
-            </div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#proyecto">Próximo proyecto</a></li>
+                <li><a href="../index.html#actividades" class="is-active">Actividades</a></li>
+            </ul>
+            <a href="../index.html#apoyar" class="btn btn-gold nav-cta"><i class="fas fa-hand-holding-heart"></i> ¡Quiero ayudar!</a>
+            <button type="button" class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><i class="fas fa-bars"></i></button>
         </div>
     </nav>
 
+    <div id="mobile-menu" class="mobile-menu">
+        <ul>
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="../index.html#vision">Nosotros</a></li>
+            <li><a href="../index.html#proyecto">Próximo proyecto</a></li>
+            <li><a href="../index.html#actividades">Actividades</a></li>
+        </ul>
+        <a href="../index.html#apoyar" class="btn btn-gold"><i class="fas fa-hand-holding-heart"></i> ¡Quiero ayudar!</a>
+    </div>
+
     <main>
         <!-- Encabezado del artículo -->
-        <header class="pt-32 pb-16 md:pt-40 md:pb-24 relative overflow-hidden">
-            <div class="absolute top-20 -left-20 w-96 h-96 bg-firefly/15 rounded-full blur-[128px] pointer-events-none"></div>
-            <div class="absolute bottom-0 right-0 w-80 h-80 bg-blue-500/15 rounded-full blur-[100px] pointer-events-none"></div>
+        <header class="post-hero">
+            <canvas class="fireflies" data-density="0.7" aria-hidden="true"></canvas>
+            <div class="container post-hero-grid">
+                <div>
+                    <nav aria-label="Ruta" class="breadcrumb reveal">
+                        <a href="../index.html">Inicio</a>
+                        <span aria-hidden="true">/</span>
+                        <a href="../index.html#actividades">Actividades</a>
+                        <span aria-hidden="true">/</span>
+                        <span aria-current="page">Destellos de Año Nuevo</span>
+                    </nav>
 
-            <div class="container mx-auto px-6 relative z-10">
-                <div class="grid lg:grid-cols-[1fr_auto] gap-12 lg:gap-20 items-center max-w-6xl mx-auto">
-                    <div data-aos="fade-right">
-                        <nav aria-label="Ruta" class="text-sm text-gray-400 mb-6">
-                            <a href="../index.html" class="hover:text-firefly">Inicio</a>
-                            <span class="mx-2 text-firefly/60">/</span>
-                            <a href="../index.html#actividades" class="hover:text-firefly">Actividades</a>
-                            <span class="mx-2 text-firefly/60">/</span>
-                            <span class="text-gray-300">Destellos de Año Nuevo</span>
-                        </nav>
+                    <span class="post-tag reveal">Navidad 2025 · Juguetes</span>
+                    <h1 class="reveal" style="--d:.1s">Destellos de <em>Año Nuevo</em></h1>
 
-                        <span class="inline-block bg-firefly text-night text-xs font-bold px-3 py-1 rounded-full mb-5">Navidad 2025 · Juguetes</span>
-                        <h1 class="text-4xl md:text-6xl font-serif font-black text-white leading-tight mb-6">Destellos de Año Nuevo</h1>
-
-                        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:gap-6 text-gray-300 mb-8">
-                            <span><i class="far fa-calendar-alt text-firefly mr-2"></i><time datetime="2025-12-27">27 de diciembre, 2025</time></span>
-                            <span><i class="fas fa-map-marker-alt text-firefly mr-2"></i>Hospital Ana Francisca Pérez de León I · Petare, Caracas</span>
-                        </div>
-
-                        <p class="text-xl md:text-2xl text-blue-100/90 font-light leading-relaxed max-w-2xl">
-                            Recorrimos el área de pediatría de un hospital en Petare para que cerca de <strong class="text-firefly font-bold">60 niños y niñas</strong> cerraran el año con un regalo entre las manos y una sonrisa en el rostro.
-                        </p>
+                    <div class="post-meta reveal" style="--d:.15s">
+                        <span><i class="far fa-calendar-alt"></i><time datetime="2025-12-27">27 de diciembre, 2025</time></span>
+                        <span><i class="fas fa-map-marker-alt"></i>Hospital Ana Francisca Pérez de León I · Petare, Caracas</span>
                     </div>
 
-                    <figure class="relative mx-auto w-full max-w-[22rem]" data-aos="fade-left">
-                        <div class="absolute -inset-3 bg-gradient-to-br from-firefly/40 to-transparent rounded-[2rem] blur-xl"></div>
-                        <img src="../assets/actividades/2025-destellos-de-ano-nuevo/portada.webp" alt="Niño sonriendo mientras abraza el regalo que recibió" width="720" height="1280"
-                             class="relative w-full aspect-[4/5] object-cover object-[50%_25%] rounded-[1.75rem] border border-firefly/30 shadow-2xl">
-                    </figure>
+                    <p class="lead reveal" style="--d:.2s">
+                        Recorrimos el área de pediatría de un hospital en Petare para que cerca de <strong>60 niños y niñas</strong> cerraran el año con un regalo entre las manos y una sonrisa en el rostro.
+                    </p>
                 </div>
+
+                <figure class="hero-visual reveal" style="--d:.2s">
+                    <div class="arch">
+                        <img src="../assets/actividades/2025-destellos-de-ano-nuevo/portada.webp" alt="Niño sonriendo mientras abraza el regalo que recibió" width="720" height="1280" fetchpriority="high">
+                    </div>
+                </figure>
             </div>
         </header>
 
         <!-- Cifras -->
-        <section class="container mx-auto px-6 mb-16" aria-label="Resultados">
-            <div class="grid grid-cols-3 gap-3 md:gap-6 max-w-4xl mx-auto">
-                <div class="glass-panel rounded-2xl p-5 md:p-8 text-center" data-aos="fade-up">
-                    <span class="block text-3xl md:text-5xl font-bold text-firefly">~60</span>
-                    <span class="text-xs md:text-sm text-gray-400 uppercase tracking-wider">niños y niñas</span>
-                </div>
-                <div class="glass-panel rounded-2xl p-5 md:p-8 text-center" data-aos="fade-up" data-aos-delay="100">
-                    <span class="block text-3xl md:text-5xl font-bold text-white">1</span>
-                    <span class="text-xs md:text-sm text-gray-400 uppercase tracking-wider">hospital visitado</span>
-                </div>
-                <div class="glass-panel rounded-2xl p-5 md:p-8 text-center" data-aos="fade-up" data-aos-delay="200">
-                    <span class="block text-3xl md:text-5xl font-bold text-firefly">∞</span>
-                    <span class="text-xs md:text-sm text-gray-400 uppercase tracking-wider">sonrisas</span>
-                </div>
+        <section class="container" aria-label="Resultados" style="margin-bottom: clamp(3.5rem, 7vw, 5rem)">
+            <div class="stats">
+                <div class="stat reveal"><b>~60</b><span>niños y niñas</span></div>
+                <div class="stat reveal" style="--d:.1s"><b>1</b><span>hospital visitado</span></div>
+                <div class="stat reveal" style="--d:.2s"><b>∞</b><span>sonrisas</span></div>
             </div>
         </section>
 
         <!-- Cuerpo del artículo -->
-        <article class="container mx-auto px-6">
-            <div class="article-body drop-cap max-w-2xl mx-auto text-lg md:text-xl text-gray-200 leading-relaxed">
+        <article class="container">
+            <div class="prose drop-cap reveal">
                 <p>
-                    El 27 de diciembre, con el proyecto <strong class="text-white">Destellos de Año Nuevo</strong>, visitamos el Hospital Ana Francisca Pérez de León I, en el Municipio Sucre (Petare), para compartir con los niños hospitalizados y sus familias. Recorrimos el área de pediatría entregando juguetes, libros y regalos, uno a uno, a cerca de 60 pequeños.
+                    El 27 de diciembre, con el proyecto <strong>Destellos de Año Nuevo</strong>, visitamos el Hospital Ana Francisca Pérez de León I, en el Municipio Sucre (Petare), para compartir con los niños hospitalizados y sus familias. Recorrimos el área de pediatría entregando juguetes, libros y regalos, uno a uno, a cerca de 60 pequeños.
                 </p>
                 <p>
                     Fueron momentos especiales, llenos de alegría, amor y esperanza. Hubo bebés que recibieron su regalo en brazos de sus mamás, niñas que no soltaron su caja de regalo y un pequeño que, sin pensarlo dos veces, se subió a estrenar su patineta en pleno pasillo.
                 </p>
             </div>
 
-            <!-- Fotos destacadas dentro del texto -->
-            <div class="grid grid-cols-2 gap-3 md:gap-6 max-w-4xl mx-auto my-12" data-aos="fade-up">
-                <button type="button" data-photo="1" class="group overflow-hidden rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-firefly">
-                    <img src="../assets/actividades/2025-destellos-de-ano-nuevo/foto-02.webp" alt="Bebé sonriendo con su regalo en brazos de su mamá" loading="lazy" width="720" height="1280" class="w-full aspect-[4/5] object-cover object-[50%_45%] group-hover:scale-105 transition-transform duration-700">
+            <!-- Fotos destacadas dentro del texto (data-photo = posición en la lista FOTOS, desde 0) -->
+            <div class="inline-photos">
+                <button type="button" data-photo="1" class="photo-btn reveal" aria-label="Ver foto en grande">
+                    <img src="../assets/actividades/2025-destellos-de-ano-nuevo/foto-02.webp" alt="Bebé sonriendo con su regalo en brazos de su mamá" loading="lazy" width="720" height="1280" style="object-position: 50% 45%">
                 </button>
-                <button type="button" data-photo="4" class="group overflow-hidden rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-firefly">
-                    <img src="../assets/actividades/2025-destellos-de-ano-nuevo/foto-05.webp" alt="Niño pequeño estrenando su patineta" loading="lazy" width="720" height="1280" class="w-full aspect-[4/5] object-cover object-[50%_30%] group-hover:scale-105 transition-transform duration-700">
+                <button type="button" data-photo="4" class="photo-btn reveal" style="--d:.15s" aria-label="Ver foto en grande">
+                    <img src="../assets/actividades/2025-destellos-de-ano-nuevo/foto-05.webp" alt="Niño pequeño estrenando su patineta" loading="lazy" width="720" height="1280" style="object-position: 50% 30%">
                 </button>
             </div>
 
-            <blockquote class="max-w-3xl mx-auto my-16 text-center" data-aos="zoom-in">
-                <i class="fas fa-quote-left text-firefly/60 text-3xl mb-4"></i>
-                <p class="text-2xl md:text-4xl font-serif italic text-white leading-snug">
-                    Las sonrisas en el rostro de los pequeños fueron nuestra mejor recompensa, y son el trofeo que atesoraremos en nuestros corazones.
-                </p>
+            <blockquote class="pull-quote reveal">
+                <p>Las sonrisas en el rostro de los pequeños fueron nuestra mejor recompensa, y son el trofeo que atesoraremos en nuestros corazones.</p>
             </blockquote>
 
-            <div class="article-body max-w-2xl mx-auto text-lg md:text-xl text-gray-200 leading-relaxed">
+            <div class="prose reveal">
                 <p>
                     Gracias a tu donación y a tu aporte como voluntario, todo esto fue posible. Ningún aporte es pequeño para los grandes propósitos: tú fuiste el combustible para hacer brillar las sonrisas de estas estrellas. ✨
                 </p>
                 <p>
                     Nuestra misión no termina; esto es solo el inicio. La sociedad no son solo niños, y la alegría no se limita a diciembre. Te invitamos a sumarte a este movimiento: multipliquemos la luz y demos el amor que tanto queremos recibir.
                 </p>
-                <p class="text-firefly font-serif font-bold text-2xl">Seamos Faros de Esperanza. 🌟</p>
+                <p class="signoff">Seamos Faros de Esperanza. 🌟</p>
             </div>
         </article>
 
         <!-- Galería -->
-        <section class="container mx-auto px-6 py-16" aria-labelledby="galeria-titulo">
-            <div class="max-w-5xl mx-auto">
-                <h2 id="galeria-titulo" class="text-3xl font-serif font-bold text-white mb-2"><i class="fas fa-images text-firefly mr-3"></i>Galería</h2>
-                <p class="text-gray-400 mb-8">Toca una foto para verla en grande.</p>
-                <div id="gallery" class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4"></div>
+        <section class="section" aria-labelledby="galeria-titulo">
+            <div class="container">
+                <header class="section-head split">
+                    <div class="reveal">
+                        <span class="eyebrow">Galería</span>
+                        <h2 id="galeria-titulo" class="section-title">Momentos <em>que brillan</em></h2>
+                    </div>
+                    <p class="lead reveal" style="--d:.1s">Toca una foto para verla en grande.</p>
+                </header>
+                <div id="gallery" class="gallery"></div>
             </div>
         </section>
 
         <!-- Video -->
-        <section class="container mx-auto px-6 pb-16" aria-labelledby="video-titulo">
-            <div class="max-w-5xl mx-auto glass-panel rounded-3xl p-6 md:p-10 grid md:grid-cols-[1fr_auto] gap-8 items-center">
+        <section class="container" aria-labelledby="video-titulo" style="padding-bottom: clamp(4rem, 8vw, 6rem)">
+            <div class="video-card reveal">
                 <div>
-                    <h2 id="video-titulo" class="text-3xl font-serif font-bold text-white mb-4"><i class="fas fa-video text-firefly mr-3"></i>Revive el día</h2>
-                    <p class="text-gray-300 text-lg mb-6">Mira el mini vlog que grabamos durante la entrega en el hospital.</p>
-                    <a href="https://www.instagram.com/orgluciernagas.ve/reel/DSyZPPDDGcR/" target="_blank" rel="noopener" class="inline-flex items-center px-6 py-3 border border-white/20 rounded-xl text-white hover:border-firefly hover:text-firefly transition-colors font-semibold">
-                        <i class="fab fa-instagram mr-2 text-lg"></i> Ver en Instagram
-                    </a>
+                    <span class="eyebrow">Mini vlog</span>
+                    <h2 id="video-titulo">Revive <em>el día</em></h2>
+                    <p>Mira el mini vlog que grabamos durante la entrega en el hospital.</p>
+                    <a href="https://www.instagram.com/orgluciernagas.ve/reel/DSyZPPDDGcR/" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fab fa-instagram"></i> Ver en Instagram</a>
                 </div>
-                <div class="w-full max-w-[340px] md:w-[340px] mx-auto rounded-2xl overflow-hidden bg-white/5">
-                    <iframe src="https://www.instagram.com/reel/DSyZPPDDGcR/embed" title="Video de Destellos de Año Nuevo en Instagram" loading="lazy" class="w-full h-[600px] border-0" allowtransparency="true" allowfullscreen></iframe>
+                <div class="video-frame">
+                    <iframe src="https://www.instagram.com/reel/DSyZPPDDGcR/embed" title="Video de Destellos de Año Nuevo en Instagram" loading="lazy" allowtransparency="true" allowfullscreen></iframe>
                 </div>
             </div>
         </section>
 
         <!-- Compartir + llamado a la acción -->
-        <section class="container mx-auto px-6 pb-24">
-            <div class="max-w-5xl mx-auto">
-                <div class="flex flex-wrap items-center justify-center gap-3 mb-16">
-                    <span class="text-gray-400 mr-2">Comparte esta historia:</span>
-                    <a id="share-whatsapp" href="#" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp" class="w-11 h-11 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-firefly hover:text-night transition-all"><i class="fab fa-whatsapp text-lg"></i></a>
-                    <a id="share-facebook" href="#" target="_blank" rel="noopener" aria-label="Compartir en Facebook" class="w-11 h-11 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-firefly hover:text-night transition-all"><i class="fab fa-facebook-f"></i></a>
-                    <a id="share-x" href="#" target="_blank" rel="noopener" aria-label="Compartir en X" class="w-11 h-11 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-firefly hover:text-night transition-all"><i class="fab fa-x-twitter"></i></a>
-                    <button type="button" id="share-copy" aria-label="Copiar enlace" class="w-11 h-11 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-firefly hover:text-night transition-all"><i class="fas fa-link"></i></button>
-                </div>
+        <section class="container" style="padding-bottom: clamp(5rem, 10vw, 7rem)">
+            <div class="share">
+                <span>Comparte esta historia:</span>
+                <a id="share-whatsapp" href="#" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a id="share-facebook" href="#" target="_blank" rel="noopener" aria-label="Compartir en Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a id="share-x" href="#" target="_blank" rel="noopener" aria-label="Compartir en X"><i class="fab fa-x-twitter"></i></a>
+                <button type="button" id="share-copy" aria-label="Copiar enlace"><i class="fas fa-link"></i></button>
+            </div>
 
-                <div class="relative overflow-hidden rounded-3xl border border-firefly bg-gradient-to-br from-night-light to-night p-8 md:p-12 text-center shadow-[0_0_40px_rgba(253,203,88,0.15)]" data-aos="fade-up">
-                    <span class="text-firefly font-bold tracking-[0.2em] uppercase text-xs mb-3 block">Próxima actividad · 23 de diciembre, 2026</span>
-                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-white mb-4">Platos Navideños para La Guaira</h2>
-                    <p class="text-gray-300 text-lg max-w-2xl mx-auto mb-8">Esta Navidad llevaremos platos navideños a familias afectadas por el terremoto, para que reciban la Nochebuena con comida en sus mesas. La próxima historia la escribimos contigo.</p>
-                    <div class="flex flex-col sm:flex-row justify-center gap-4">
-                        <a href="../index.html#apoyar" class="px-8 py-4 bg-firefly text-night font-bold rounded-full hover:bg-white transition-colors"><i class="fas fa-hand-holding-heart mr-2"></i>Quiero aportar</a>
-                        <a href="../index.html#proyecto" class="px-8 py-4 border border-white/20 text-white font-semibold rounded-full hover:border-firefly hover:text-firefly transition-colors">Ver detalles</a>
-                    </div>
+            <div class="cta-panel reveal" data-hide-donate>
+                <canvas class="fireflies" data-density="0.6" aria-hidden="true"></canvas>
+                <span class="eyebrow">Próxima actividad · 24 de diciembre, 2026</span>
+                <h2>Platos Navideños <em>para La Guaira</em></h2>
+                <p>Esta Navidad llevaremos platos navideños a familias afectadas por el terremoto, para que reciban la Nochebuena con comida en sus mesas. La próxima historia la escribimos contigo.</p>
+                <div class="hero-actions">
+                    <a href="../index.html#apoyar" class="btn btn-gold"><i class="fas fa-hand-holding-heart"></i> Quiero aportar</a>
+                    <a href="../index.html#proyecto" class="btn btn-ghost">Ver detalles <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="bg-[#050f1a] pt-16 pb-8 border-t border-white/5">
-        <div class="container mx-auto px-6 flex flex-col items-center">
-            <a href="../index.html" class="mb-8"><img src="../assets/logo-sin-bg.png" alt="Logo" class="h-16 w-auto logo-glow opacity-90"></a>
-            <div class="flex space-x-8 mb-8">
-                <a href="https://www.instagram.com/orgluciernagas.ve/" target="_blank" rel="noopener" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-firefly hover:text-night transition-all"><i class="fab fa-instagram"></i></a>
-                <a href="https://wa.me/584162000247" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-firefly hover:text-night transition-all"><i class="fab fa-whatsapp"></i></a>
-                <a href="mailto:luciernagasnocturnas.ve@gmail.com" aria-label="Correo" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-firefly hover:text-night transition-all"><i class="fas fa-envelope"></i></a>
+    <footer class="footer" data-hide-donate>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="../index.html" class="brand">
+                        <span class="brand-mark"><img src="../assets/logo-sin-bg.png" alt="" width="426" height="483" loading="lazy"></span>
+                        <span>Luciérnagas Nocturnas</span>
+                    </a>
+                    <p>Ayuda humanitaria integral en Venezuela, hecha por voluntarios y sostenida por donantes.</p>
+                    <div class="socials">
+                        <a href="https://www.instagram.com/orgluciernagas.ve/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/584162000247" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="mailto:luciernagasnocturnas.ve@gmail.com" aria-label="Correo"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Explora</h4>
+                    <ul class="footer-links">
+                        <li><a href="../index.html#vision">Nosotros</a></li>
+                        <li><a href="../index.html#proyecto">Próximo proyecto</a></li>
+                        <li><a href="../index.html#actividades">Actividades</a></li>
+                        <li><a href="../index.html#apoyar">Cómo ayudar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contacto</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.instagram.com/orgluciernagas.ve/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i>@orgluciernagas.ve</a></li>
+                        <li><a href="https://wa.me/584162000247" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>+58 416-2000247</a></li>
+                        <li><a href="mailto:luciernagasnocturnas.ve@gmail.com"><i class="fas fa-envelope"></i>Escríbenos</a></li>
+                    </ul>
+                </div>
             </div>
-            <p class="text-gray-600 text-sm text-center">&copy; <span id="year">2026</span> Luciérnagas Nocturnas. ¡Faros de esperanza!</p>
+            <div class="footer-bottom">
+                <span>&copy; <span data-year>2026</span> Luciérnagas Nocturnas. ¡Faros de esperanza!</span>
+                <span>Hecho con <i class="fas fa-heart text-gold"></i> en Venezuela</span>
+            </div>
         </div>
     </footer>
 
     <!-- Visor de fotos -->
-    <dialog id="lightbox" aria-label="Visor de fotos">
-        <div class="w-full h-full flex items-center justify-center relative select-none">
-            <img id="lightbox-img" src="" alt="" class="max-w-[92vw] max-h-[86dvh] rounded-xl shadow-2xl object-contain">
-            <button type="button" data-lb="close" aria-label="Cerrar" class="absolute top-4 right-4 w-12 h-12 rounded-full bg-white/10 hover:bg-firefly hover:text-night text-white text-xl transition-colors"><i class="fas fa-times"></i></button>
-            <button type="button" data-lb="prev" aria-label="Foto anterior" class="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-firefly hover:text-night text-white text-xl transition-colors"><i class="fas fa-chevron-left"></i></button>
-            <button type="button" data-lb="next" aria-label="Foto siguiente" class="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-firefly hover:text-night text-white text-xl transition-colors"><i class="fas fa-chevron-right"></i></button>
-            <p id="lightbox-count" class="absolute bottom-4 left-1/2 -translate-x-1/2 text-sm text-gray-300 bg-black/40 px-3 py-1 rounded-full"></p>
+    <dialog id="lightbox" class="lightbox" aria-label="Visor de fotos">
+        <div class="lightbox-stage">
+            <img id="lightbox-img" src="" alt="">
+            <button type="button" data-lb="close" class="lb-btn lb-close" aria-label="Cerrar"><i class="fas fa-times"></i></button>
+            <button type="button" data-lb="prev" class="lb-btn lb-prev" aria-label="Foto anterior"><i class="fas fa-chevron-left"></i></button>
+            <button type="button" data-lb="next" class="lb-btn lb-next" aria-label="Foto siguiente"><i class="fas fa-chevron-right"></i></button>
+            <p id="lightbox-count" class="lb-count"></p>
         </div>
     </dialog>
 
-    <div id="toast"><i class="fas fa-check-circle mr-2"></i>¡Enlace copiado!</div>
+    <a href="../index.html#apoyar" class="btn btn-gold mobile-donate"><i class="fas fa-hand-holding-heart"></i> ¡Quiero ayudar!</a>
+    <button type="button" class="to-top" aria-label="Volver arriba"><i class="fas fa-arrow-up"></i></button>
+    <div id="toast" class="toast" role="status" aria-live="polite"><i class="fas fa-check-circle"></i><span>¡Enlace copiado!</span></div>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init({ once: true, offset: 50, duration: 800, easing: 'ease-out-cubic' });
-
         // ----- Fotos de la galería (en orden) -----
         const CARPETA = '../assets/actividades/2025-destellos-de-ano-nuevo/';
         const FOTOS = [
@@ -293,13 +255,9 @@
         ];
 
         document.getElementById('gallery').innerHTML = FOTOS.map((f, i) => `
-            <button type="button" data-photo="${i}" class="group relative overflow-hidden rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-firefly" data-aos="fade-up" data-aos-delay="${(i % 3) * 100}">
-                <img src="${CARPETA}${f.archivo}" alt="${f.alt}" loading="lazy" width="720" height="1280" class="w-full aspect-[3/4] object-cover group-hover:scale-105 transition-transform duration-700">
-                <span class="absolute inset-0 bg-night/0 group-hover:bg-night/30 transition-colors flex items-center justify-center">
-                    <i class="fas fa-expand text-white text-2xl opacity-0 group-hover:opacity-100 transition-opacity"></i>
-                </span>
+            <button type="button" data-photo="${i}" class="photo-btn reveal" style="--d:${(i % 3) * 0.1}s" aria-label="Ver foto ${i + 1} en grande">
+                <img src="${CARPETA}${f.archivo}" alt="${f.alt}" loading="lazy" width="720" height="1280">
             </button>`).join('');
-        AOS.refreshHard();
 
         // ----- Visor de fotos -----
         const lightbox = document.getElementById('lightbox');
@@ -345,14 +303,9 @@
         document.getElementById('share-facebook').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(pageUrl);
         document.getElementById('share-x').href = 'https://x.com/intent/post?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(pageUrl);
         document.getElementById('share-copy').addEventListener('click', () => {
-            navigator.clipboard.writeText(pageUrl).then(() => {
-                const toast = document.getElementById('toast');
-                toast.classList.add('show');
-                setTimeout(() => toast.classList.remove('show'), 2500);
-            });
+            navigator.clipboard.writeText(pageUrl).then(() => mostrarAviso('¡Enlace copiado!'));
         });
-
-        document.getElementById('year').textContent = new Date().getFullYear();
     </script>
+    <script src="../assets/js/sitio.js?v=3"></script>
 </body>
 </html>
