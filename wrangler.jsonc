@@ -10,7 +10,7 @@
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   // Dirección *.workers.dev activa mientras se conecta el dominio propio.
-  "workers_dev": true,
+  "workers_dev": false,
   // Dominios propios: Cloudflare crea solo los registros DNS y el certificado HTTPS.
   "routes": [
     { "pattern": "www.organizacionluciernagas.com.ve", "custom_domain": true },
