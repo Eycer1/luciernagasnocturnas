@@ -38,6 +38,14 @@ async function servir(request, env) {
     return new Response(res.body, { status: 200, headers });
   }
 
+  // "bytes=0-" (lo que piden Chrome y Firefox al empezar): enviar el archivo en flujo, sin esperar a leerlo entero.
+  const largo = Number(res.headers.get('Content-Length'));
+  if (m[1] === '0' && m[2] === '' && largo > 0) {
+    headers.set('Content-Range', `bytes 0-${largo - 1}/${largo}`);
+    headers.set('Content-Length', String(largo));
+    return new Response(request.method === 'HEAD' ? null : res.body, { status: 206, headers });
+  }
+
   const datos = await res.arrayBuffer();
   const total = datos.byteLength;
   let inicio, fin;

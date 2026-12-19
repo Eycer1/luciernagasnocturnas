@@ -202,14 +202,40 @@
         actualizar();
     });
 
-    /* ---------- Videos decorativos (autoplay): pausa fuera de pantalla y con "reducir movimiento" ---------- */
-    document.querySelectorAll('video[autoplay]').forEach(function (video) {
-        if (reduceMotion) { video.removeAttribute('autoplay'); video.pause(); return; }
-        if (!('IntersectionObserver' in window)) return;
-        new IntersectionObserver(function (entries) {
-            if (entries[0].isIntersecting) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
-            else video.pause();
-        }).observe(video);
+    /* ---------- Video de la portada ----------
+       Se muestra la imagen fija hasta que haya video suficiente para reproducirlo sin trabas;
+       entonces arranca desde el inicio y aparece con un fundido. Se pausa fuera de pantalla
+       y no se reproduce con "reducir movimiento". */
+    document.querySelectorAll('video[data-hero-video]').forEach(function (video) {
+        if (reduceMotion) return;
+        var listo = false, enPantalla = true;
+        // Se reproduce oculto desde el principio (así iPhone también descarga el video)
+        // y se muestra cuando ya hay suficiente descargado.
+        function reproducir() {
+            if (!enPantalla) return;
+            var p = video.play();
+            if (p && p.catch) p.catch(function () {});
+        }
+        function alEstarListo() {
+            if (listo) return;
+            listo = true;
+            video.currentTime = 0;
+            video.classList.add('is-ready');
+            reproducir();
+        }
+        if (video.readyState >= 4) alEstarListo();
+        else {
+            video.addEventListener('canplaythrough', alEstarListo, { once: true });
+            // Respaldo para conexiones lentas o navegadores que no emiten canplaythrough
+            setTimeout(function () { if (video.readyState >= 3) alEstarListo(); }, 6000);
+            reproducir();
+        }
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                enPantalla = entries[0].isIntersecting;
+                if (enPantalla) reproducir(); else video.pause();
+            }).observe(video);
+        }
     });
 
     /* ---------- Año del pie de página ---------- */
